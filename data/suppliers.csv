@@ -1,0 +1,16 @@
+supplier_id,name,country,tax_id,tax_name,tax_rate,currency,status,ap_email,payment_terms
+SUP-001,Maple Leaf Packaging Ltd,CA,800007919RT0001,GST,0.05,CAD,Active,accounts@maple.example.com,Net 15
+SUP-002,Pacific Coast Produce Inc,CA,800015838RT0001,GST,0.05,CAD,Active,accounts@pacific.example.com,Net 30
+SUP-003,Northern Lights Office Supply,CA,800023757RT0001,GST,0.05,CAD,Active,accounts@northern.example.com,Net 45
+SUP-004,Rocky Mountain Logistics,CA,800031676RT0001,GST,0.05,CAD,Inactive,accounts@rocky.example.com,Net 30
+SUP-005,Fraser Valley Cleaning Co,CA,800039595RT0001,GST,0.05,CAD,Active,accounts@fraser.example.com,Net 45
+SUP-006,Kiwi Fresh Foods Ltd,NZ,106-218-342,GST,0.15,NZD,Active,accounts@kiwi.example.com,Net 45
+SUP-007,Southern Alps IT Services,NZ,107-221-349,GST,0.15,NZD,Active,accounts@southern.example.com,Net 45
+SUP-008,Aotearoa Print House,NZ,108-224-356,GST,0.15,NZD,Active,accounts@aotearoa.example.com,Net 15
+SUP-009,Tasman Freight Ltd,NZ,109-227-363,GST,0.15,NZD,Inactive,accounts@tasman.example.com,Net 45
+SUP-010,Harbour City Facilities,NZ,110-230-370,GST,0.15,NZD,Active,accounts@harbour.example.com,Net 30
+SUP-011,Outback Industrial Supplies,AU,62 221 343 487,GST,0.1,AUD,Active,accounts@outback.example.com,Net 15
+SUP-012,Coral Reef Cafe Wholesale,AU,63 232 356 504,GST,0.1,AUD,Active,accounts@coral.example.com,Net 30
+SUP-013,Sydney Harbour Electrical,AU,64 243 369 521,GST,0.1,AUD,Active,accounts@sydney.example.com,Net 15
+SUP-014,Brisbane Workwear Pty Ltd,AU,65 254 382 538,GST,0.1,AUD,Active,accounts@brisbane.example.com,Net 15
+SUP-015,Perth Data Solutions Pty Ltd,AU,66 265 395 555,GST,0.1,AUD,Active,accounts@perth.example.com,Net 15

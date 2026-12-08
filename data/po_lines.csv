@@ -1,0 +1,67 @@
+po_number,line,sku,description,qty_ordered,qty_received,unit_price
+PO-26001,1,PKG-BOX-M,"Corrugated box, medium",40,40,1.85
+PO-26002,1,LOG-PALLET,Pallet delivery,10,10,120.00
+PO-26003,1,CLN-SVC,"Office cleaning, monthly",1,1,950.00
+PO-26004,1,CLN-SVC,"Office cleaning, monthly",1,1,950.00
+PO-26005,1,LOG-PALLET,Pallet delivery,50,40,120.00
+PO-26006,1,FAC-MAINT,Facility maintenance visit,1,1,380.00
+PO-26006,2,FD-KIWI,"Kiwifruit, tray",40,40,18.20
+PO-26006,3,IT-SUP-HR,"IT support, hourly",10,8,135.00
+PO-26007,1,FD-KIWI,"Kiwifruit, tray",10,10,18.20
+PO-26007,2,PRT-FLYER,"Flyers A5, 1000 units",25,25,210.00
+PO-26008,1,FRT-PALLET,Freight per pallet,100,100,95.00
+PO-26008,2,FD-KIWI,"Kiwifruit, tray",100,80,18.20
+PO-26009,1,PRT-FLYER,"Flyers A5, 1000 units",25,25,210.00
+PO-26009,2,IT-SUP-HR,"IT support, hourly",50,50,135.00
+PO-26009,3,FD-KIWI,"Kiwifruit, tray",100,100,18.20
+PO-26010,1,PRT-FLYER,"Flyers A5, 1000 units",50,50,210.00
+PO-26010,2,IT-SUP-HR,"IT support, hourly",40,40,135.00
+PO-26010,3,FD-KIWI,"Kiwifruit, tray",40,40,18.20
+PO-26011,1,CAF-BEANS,Coffee beans 1kg,40,40,31.50
+PO-26012,1,ELE-LED,LED panel 600x600,20,20,68.00
+PO-26013,1,CAF-BEANS,Coffee beans 1kg,20,20,31.50
+PO-26013,2,DATA-LIC,"Analytics licence, monthly",1,1,450.00
+PO-26014,1,WW-HIVIS,Hi-vis vest,20,20,14.75
+PO-26014,2,CAF-BEANS,Coffee beans 1kg,50,50,31.50
+PO-26015,1,WW-HIVIS,Hi-vis vest,20,20,14.75
+PO-26016,1,LOG-PALLET,Pallet delivery,100,100,120.00
+PO-26017,1,CLN-SVC,"Office cleaning, monthly",1,1,950.00
+PO-26018,1,OFF-PAPER,"Copy paper A4, box",100,100,38.50
+PO-26019,1,OFF-PAPER,"Copy paper A4, box",25,25,38.50
+PO-26020,1,OFF-PAPER,"Copy paper A4, box",100,100,38.50
+PO-26020,2,PRD-APL,"Apples, case 18kg",10,8,42.00
+PO-26021,1,PRT-FLYER,"Flyers A5, 1000 units",25,20,210.00
+PO-26022,1,IT-SUP-HR,"IT support, hourly",40,40,135.00
+PO-26023,1,FAC-MAINT,Facility maintenance visit,1,1,380.00
+PO-26024,1,IT-SUP-HR,"IT support, hourly",50,50,135.00
+PO-26025,1,FRT-PALLET,Freight per pallet,10,10,95.00
+PO-26025,2,IT-SUP-HR,"IT support, hourly",40,40,135.00
+PO-26025,3,FD-KIWI,"Kiwifruit, tray",40,32,18.20
+PO-26026,1,DATA-LIC,"Analytics licence, monthly",1,1,450.00
+PO-26027,1,DATA-LIC,"Analytics licence, monthly",1,1,450.00
+PO-26027,2,CAF-BEANS,Coffee beans 1kg,25,25,31.50
+PO-26027,3,ELE-LED,LED panel 600x600,20,20,68.00
+PO-26028,1,ELE-LED,LED panel 600x600,40,40,68.00
+PO-26028,2,CAF-BEANS,Coffee beans 1kg,10,10,31.50
+PO-26028,3,DATA-LIC,"Analytics licence, monthly",1,1,450.00
+PO-26029,1,CAF-BEANS,Coffee beans 1kg,25,25,31.50
+PO-26029,2,ELE-LED,LED panel 600x600,25,25,68.00
+PO-26029,3,WW-HIVIS,Hi-vis vest,25,25,14.75
+PO-26030,1,IND-GLOVE,"Safety gloves, box 100",25,25,24.90
+PO-26030,2,WW-HIVIS,Hi-vis vest,40,40,14.75
+PO-26031,1,PRD-APL,"Apples, case 18kg",40,40,42.00
+PO-26032,1,OFF-PAPER,"Copy paper A4, box",100,100,38.50
+PO-26033,1,LOG-PALLET,Pallet delivery,25,25,120.00
+PO-26033,2,CLN-SVC,"Office cleaning, monthly",1,1,950.00
+PO-26034,1,PKG-TAPE,Packing tape 48mm,100,80,3.40
+PO-26035,1,LOG-PALLET,Pallet delivery,25,20,120.00
+PO-26035,2,PRD-APL,"Apples, case 18kg",20,20,42.00
+PO-26035,3,CLN-SVC,"Office cleaning, monthly",1,1,950.00
+PO-26036,1,PRT-FLYER,"Flyers A5, 1000 units",25,25,210.00
+PO-26036,2,IT-SUP-HR,"IT support, hourly",100,80,135.00
+PO-26037,1,IT-SUP-HR,"IT support, hourly",100,100,135.00
+PO-26037,2,FD-KIWI,"Kiwifruit, tray",40,40,18.20
+PO-26038,1,PRT-FLYER,"Flyers A5, 1000 units",50,40,210.00
+PO-26039,1,FD-KIWI,"Kiwifruit, tray",40,40,18.20
+PO-26039,2,IT-SUP-HR,"IT support, hourly",50,50,135.00
+PO-26040,1,FD-KIWI,"Kiwifruit, tray",25,25,18.20

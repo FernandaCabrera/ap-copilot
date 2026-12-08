@@ -1,0 +1,12 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/*.egg-info
+.venv
+docs
+scripts
+copilot-studio
+data/invoices
+*.zip

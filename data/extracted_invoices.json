@@ -1,0 +1,728 @@
+[
+  {
+    "file": "INV_01_SUP-003.pdf",
+    "supplier_name": "Northern Lights Office Supply",
+    "supplier_tax_id": "800023757RT0001",
+    "invoice_number": "003-8001",
+    "invoice_date": "2026-11-02",
+    "po_number": "PO-26003",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "CLN-SVC",
+        "description": "Office cleaning, monthly",
+        "qty": 1,
+        "unit_price": 950.0
+      }
+    ],
+    "subtotal": 950.0,
+    "tax": 47.5,
+    "total": 997.5
+  },
+  {
+    "file": "INV_02_SUP-011.pdf",
+    "supplier_name": "Outback Industrial Supplies",
+    "supplier_tax_id": "62 221 343 487",
+    "invoice_number": "011-8002",
+    "invoice_date": "2026-11-03",
+    "po_number": "PO-26026",
+    "currency": "AUD",
+    "lines": [
+      {
+        "sku": "DATA-LIC",
+        "description": "Analytics licence, monthly",
+        "qty": 1,
+        "unit_price": 504.0
+      }
+    ],
+    "subtotal": 504.0,
+    "tax": 50.4,
+    "total": 554.4
+  },
+  {
+    "file": "INV_03_SUP-001.pdf",
+    "supplier_name": "Maple Leaf Packaging Ltd",
+    "supplier_tax_id": "800007919RT0001",
+    "invoice_number": "001-7001",
+    "invoice_date": "2026-11-04",
+    "po_number": "PO-26016",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "LOG-PALLET",
+        "description": "Pallet delivery",
+        "qty": 100,
+        "unit_price": 120.0
+      }
+    ],
+    "subtotal": 12000.0,
+    "tax": 600.0,
+    "total": 12600.0
+  },
+  {
+    "file": "INV_04_SUP-006.pdf",
+    "supplier_name": "Kiwi Fresh Foods Ltd",
+    "supplier_tax_id": "106-218-342",
+    "invoice_number": "006-8004",
+    "invoice_date": "2026-11-05",
+    "po_number": "PO-26021",
+    "currency": "NZD",
+    "lines": [
+      {
+        "sku": "PRT-FLYER",
+        "description": "Flyers A5, 1000 units",
+        "qty": 20,
+        "unit_price": 210.0
+      }
+    ],
+    "subtotal": 4200.0,
+    "tax": 630.0,
+    "total": 4830.0
+  },
+  {
+    "file": "INV_05_SUP-006.pdf",
+    "supplier_name": "Kiwi Fresh Foods Ltd",
+    "supplier_tax_id": "106-218-342",
+    "invoice_number": "006-8005",
+    "invoice_date": "2026-11-06",
+    "po_number": "PO-26036",
+    "currency": "NZD",
+    "lines": [
+      {
+        "sku": "PRT-FLYER",
+        "description": "Flyers A5, 1000 units",
+        "qty": 31,
+        "unit_price": 210.0
+      },
+      {
+        "sku": "IT-SUP-HR",
+        "description": "IT support, hourly",
+        "qty": 80,
+        "unit_price": 135.0
+      }
+    ],
+    "subtotal": 17310.0,
+    "tax": 2596.5,
+    "total": 19906.5
+  },
+  {
+    "file": "INV_06_SUP-002.pdf",
+    "supplier_name": "Pacific Coast Produce Inc",
+    "supplier_tax_id": "800015838RT0001",
+    "invoice_number": "002-8006",
+    "invoice_date": "2026-11-07",
+    "po_number": "PO-26002",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "LOG-PALLET",
+        "description": "Pallet delivery",
+        "qty": 10,
+        "unit_price": 120.0
+      }
+    ],
+    "subtotal": 1200.0,
+    "tax": 60.0,
+    "total": 1260.0
+  },
+  {
+    "file": "INV_07_SUP-001.pdf",
+    "supplier_name": "Maple Leaf Packaging Ltd",
+    "supplier_tax_id": "800007919RT0001",
+    "invoice_number": "001-8007",
+    "invoice_date": "2026-11-08",
+    "po_number": "PO-26031",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "PRD-APL",
+        "description": "Apples, case 18kg",
+        "qty": 40,
+        "unit_price": 44.1
+      }
+    ],
+    "subtotal": 1764.0,
+    "tax": 88.2,
+    "total": 1852.2
+  },
+  {
+    "file": "INV_08_SUP-007.pdf",
+    "supplier_name": "Southern Alps IT Services",
+    "supplier_tax_id": "107-221-349",
+    "invoice_number": "007-8008",
+    "invoice_date": "2026-11-09",
+    "po_number": "PO-26037",
+    "currency": "NZD",
+    "lines": [
+      {
+        "sku": "IT-SUP-HR",
+        "description": "IT support, hourly",
+        "qty": 100,
+        "unit_price": 135.0
+      },
+      {
+        "sku": "FD-KIWI",
+        "description": "Kiwifruit, tray",
+        "qty": 40,
+        "unit_price": 18.2
+      }
+    ],
+    "subtotal": 14228.0,
+    "tax": 2134.2,
+    "total": 16362.2
+  },
+  {
+    "file": "INV_09_SUP-008.pdf",
+    "supplier_name": "Aotearoa Print House",
+    "supplier_tax_id": "108-224-356",
+    "invoice_number": "008-8009",
+    "invoice_date": "2026-11-10",
+    "po_number": "PO-26023",
+    "currency": "NZD",
+    "lines": [
+      {
+        "sku": "FAC-MAINT",
+        "description": "Facility maintenance visit",
+        "qty": 1,
+        "unit_price": 380.0
+      }
+    ],
+    "subtotal": 380.0,
+    "tax": 57.0,
+    "total": 437.0
+  },
+  {
+    "file": "INV_10_SUP-005.pdf",
+    "supplier_name": "Fraser Valley Cleaning Co",
+    "supplier_tax_id": "800039595RT0001",
+    "invoice_number": "005-8010",
+    "invoice_date": "2026-11-11",
+    "po_number": "PO-26020",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "OFF-PAPER",
+        "description": "Copy paper A4, box",
+        "qty": 125,
+        "unit_price": 38.5
+      },
+      {
+        "sku": "PRD-APL",
+        "description": "Apples, case 18kg",
+        "qty": 8,
+        "unit_price": 42.0
+      }
+    ],
+    "subtotal": 5148.5,
+    "tax": 257.43,
+    "total": 5405.93
+  },
+  {
+    "file": "INV_11_SUP-012.pdf",
+    "supplier_name": "Coral Reef Cafe Wholesale",
+    "supplier_tax_id": "63 232 356 504",
+    "invoice_number": "012-8011",
+    "invoice_date": "2026-11-12",
+    "po_number": "PO-26012",
+    "currency": "AUD",
+    "lines": [
+      {
+        "sku": "ELE-LED",
+        "description": "LED panel 600x600",
+        "qty": 25,
+        "unit_price": 68.0
+      }
+    ],
+    "subtotal": 1700.0,
+    "tax": 170.0,
+    "total": 1870.0
+  },
+  {
+    "file": "INV_12_SUP-006.pdf",
+    "supplier_name": "Kiwi Fresh Foods Ltd",
+    "supplier_tax_id": "106-218-342",
+    "invoice_number": "006-8012",
+    "invoice_date": "2026-11-13",
+    "po_number": "PO-26006",
+    "currency": "NZD",
+    "lines": [
+      {
+        "sku": "FAC-MAINT",
+        "description": "Facility maintenance visit",
+        "qty": 1,
+        "unit_price": 380.0
+      },
+      {
+        "sku": "FD-KIWI",
+        "description": "Kiwifruit, tray",
+        "qty": 40,
+        "unit_price": 18.2
+      },
+      {
+        "sku": "IT-SUP-HR",
+        "description": "IT support, hourly",
+        "qty": 8,
+        "unit_price": 135.0
+      }
+    ],
+    "subtotal": 2188.0,
+    "tax": 328.2,
+    "total": 2516.2
+  },
+  {
+    "file": "INV_13_SUP-002.pdf",
+    "supplier_name": "Pacific Coast Produce Inc",
+    "supplier_tax_id": "800015838RT0001",
+    "invoice_number": "002-8013",
+    "invoice_date": "2026-11-14",
+    "po_number": "PO-26017",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "CLN-SVC",
+        "description": "Office cleaning, monthly",
+        "qty": 1,
+        "unit_price": 950.0
+      }
+    ],
+    "subtotal": 950.0,
+    "tax": 47.5,
+    "total": 997.5
+  },
+  {
+    "file": "INV_14_SUP-015.pdf",
+    "supplier_name": "Perth Data Solutions Pty Ltd",
+    "supplier_tax_id": "66 265 395 555",
+    "invoice_number": "015-8014",
+    "invoice_date": "2026-11-15",
+    "po_number": "PO-26015",
+    "currency": "AUD",
+    "lines": [
+      {
+        "sku": "WW-HIVIS",
+        "description": "Hi-vis vest",
+        "qty": 20,
+        "unit_price": 15.49
+      }
+    ],
+    "subtotal": 309.8,
+    "tax": 30.98,
+    "total": 340.78
+  },
+  {
+    "file": "INV_15_SUP-002.pdf",
+    "supplier_name": "Pacific Coast Produce Inc",
+    "supplier_tax_id": "800015838RT0001",
+    "invoice_number": "002-8015",
+    "invoice_date": "2026-11-16",
+    "po_number": "PO-26032",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "OFF-PAPER",
+        "description": "Copy paper A4, box",
+        "qty": 100,
+        "unit_price": 38.5
+      }
+    ],
+    "subtotal": 3850.0,
+    "tax": 192.5,
+    "total": 4042.5
+  },
+  {
+    "file": "INV_16_SUP-005.pdf",
+    "supplier_name": "Fraser Valley Cleaning Co",
+    "supplier_tax_id": "800039595RT0001",
+    "invoice_number": "005-8016",
+    "invoice_date": "2026-11-17",
+    "po_number": "PO-26035",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "LOG-PALLET",
+        "description": "Pallet delivery",
+        "qty": 20,
+        "unit_price": 120.0
+      },
+      {
+        "sku": "PRD-APL",
+        "description": "Apples, case 18kg",
+        "qty": 20,
+        "unit_price": 42.0
+      },
+      {
+        "sku": "CLN-SVC",
+        "description": "Office cleaning, monthly",
+        "qty": 1,
+        "unit_price": 950.0
+      }
+    ],
+    "subtotal": 4190.0,
+    "tax": 209.5,
+    "total": 4399.5
+  },
+  {
+    "file": "INV_17_SUP-007.pdf",
+    "supplier_name": "Southern Alps IT Services",
+    "supplier_tax_id": "107-221-349",
+    "invoice_number": "007-8017",
+    "invoice_date": "2026-11-18",
+    "po_number": "PO-26007",
+    "currency": "NZD",
+    "lines": [
+      {
+        "sku": "FD-KIWI",
+        "description": "Kiwifruit, tray",
+        "qty": 10,
+        "unit_price": 18.2
+      },
+      {
+        "sku": "PRT-FLYER",
+        "description": "Flyers A5, 1000 units",
+        "qty": 25,
+        "unit_price": 210.0
+      }
+    ],
+    "subtotal": 5432.0,
+    "tax": 814.8,
+    "total": 6246.8
+  },
+  {
+    "file": "INV_18_SUP-001.pdf",
+    "supplier_name": "Maple Leaf Packaging Ltd",
+    "supplier_tax_id": "800007919RT0001",
+    "invoice_number": "001-8018",
+    "invoice_date": "2026-11-19",
+    "po_number": "PO-26001",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "PKG-BOX-M",
+        "description": "Corrugated box, medium",
+        "qty": 40,
+        "unit_price": 1.85
+      }
+    ],
+    "subtotal": 74.0,
+    "tax": 3.7,
+    "total": 77.7
+  },
+  {
+    "file": "INV_19_SUP-004.pdf",
+    "supplier_name": "Rocky Mountain Logistics",
+    "supplier_tax_id": "800031676RT0001",
+    "invoice_number": "004-8019",
+    "invoice_date": "2026-11-20",
+    "po_number": "PO-26004",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "CLN-SVC",
+        "description": "Office cleaning, monthly",
+        "qty": 1,
+        "unit_price": 950.0
+      }
+    ],
+    "subtotal": 950.0,
+    "tax": 47.5,
+    "total": 997.5
+  },
+  {
+    "file": "INV_20_SUP-005.pdf",
+    "supplier_name": "Fraser Valley Cleaning Co",
+    "supplier_tax_id": "800039595RT0001",
+    "invoice_number": "005-8020",
+    "invoice_date": "2026-11-21",
+    "po_number": "PO-26005",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "LOG-PALLET",
+        "description": "Pallet delivery",
+        "qty": 40,
+        "unit_price": 120.0
+      }
+    ],
+    "subtotal": 4800.0,
+    "tax": 240.0,
+    "total": 5040.0
+  },
+  {
+    "file": "INV_21_SUP-013.pdf",
+    "supplier_name": "Sydney Harbour Electrical",
+    "supplier_tax_id": "64 243 369 521",
+    "invoice_number": "013-8021",
+    "invoice_date": "2026-11-22",
+    "po_number": "PO-26028",
+    "currency": "AUD",
+    "lines": [
+      {
+        "sku": "ELE-LED",
+        "description": "LED panel 600x600",
+        "qty": 40,
+        "unit_price": 68.0
+      },
+      {
+        "sku": "CAF-BEANS",
+        "description": "Coffee beans 1kg",
+        "qty": 10,
+        "unit_price": 31.5
+      },
+      {
+        "sku": "DATA-LIC",
+        "description": "Analytics licence, monthly",
+        "qty": 1,
+        "unit_price": 450.0
+      }
+    ],
+    "subtotal": 3485.0,
+    "tax": 348.5,
+    "total": 3833.5
+  },
+  {
+    "file": "INV_22_SUP-013.pdf",
+    "supplier_name": "Sydney Harbour Electrical",
+    "supplier_tax_id": "64 243 369 521",
+    "invoice_number": "013-8022",
+    "invoice_date": "2026-11-23",
+    "po_number": null,
+    "currency": "AUD",
+    "lines": [
+      {
+        "sku": "CAF-BEANS",
+        "description": "Coffee beans 1kg",
+        "qty": 20,
+        "unit_price": 31.5
+      },
+      {
+        "sku": "DATA-LIC",
+        "description": "Analytics licence, monthly",
+        "qty": 1,
+        "unit_price": 450.0
+      }
+    ],
+    "subtotal": 1080.0,
+    "tax": 108.0,
+    "total": 1188.0
+  },
+  {
+    "file": "INV_23_SUP-009.pdf",
+    "supplier_name": "Tasman Freight Ltd",
+    "supplier_tax_id": "109-227-363",
+    "invoice_number": "009-8023",
+    "invoice_date": "2026-11-24",
+    "po_number": "PO-26009",
+    "currency": "NZD",
+    "lines": [
+      {
+        "sku": "PRT-FLYER",
+        "description": "Flyers A5, 1000 units",
+        "qty": 25,
+        "unit_price": 210.0
+      },
+      {
+        "sku": "IT-SUP-HR",
+        "description": "IT support, hourly",
+        "qty": 50,
+        "unit_price": 135.0
+      },
+      {
+        "sku": "FD-KIWI",
+        "description": "Kiwifruit, tray",
+        "qty": 100,
+        "unit_price": 18.2
+      }
+    ],
+    "subtotal": 13820.0,
+    "tax": 2073.0,
+    "total": 15893.0
+  },
+  {
+    "file": "INV_24_SUP-012.pdf",
+    "supplier_name": "Coral Reef Cafe Wholesale",
+    "supplier_tax_id": "63 232 356 504",
+    "invoice_number": "012-8024",
+    "invoice_date": "2026-11-25",
+    "po_number": "PO-26027",
+    "currency": "AUD",
+    "lines": [
+      {
+        "sku": "DATA-LIC",
+        "description": "Analytics licence, monthly",
+        "qty": 1,
+        "unit_price": 486.0
+      },
+      {
+        "sku": "CAF-BEANS",
+        "description": "Coffee beans 1kg",
+        "qty": 25,
+        "unit_price": 31.5
+      },
+      {
+        "sku": "ELE-LED",
+        "description": "LED panel 600x600",
+        "qty": 20,
+        "unit_price": 68.0
+      }
+    ],
+    "subtotal": 2633.5,
+    "tax": 263.35,
+    "total": 2896.85
+  },
+  {
+    "file": "INV_25_SUP-014.pdf",
+    "supplier_name": "Brisbane Workwear Pty Ltd",
+    "supplier_tax_id": "65 254 382 538",
+    "invoice_number": "014-8025",
+    "invoice_date": "2026-11-26",
+    "po_number": "PO-26014",
+    "currency": "AUD",
+    "lines": [
+      {
+        "sku": "WW-HIVIS",
+        "description": "Hi-vis vest",
+        "qty": 20,
+        "unit_price": 14.75
+      },
+      {
+        "sku": "CAF-BEANS",
+        "description": "Coffee beans 1kg",
+        "qty": 50,
+        "unit_price": 31.5
+      }
+    ],
+    "subtotal": 1870.0,
+    "tax": 187.0,
+    "total": 2057.0
+  },
+  {
+    "file": "INV_26_SUP-010.pdf",
+    "supplier_name": "Harbour City Facilities",
+    "supplier_tax_id": "110-230-370",
+    "invoice_number": "010-8026",
+    "invoice_date": "2026-11-27",
+    "po_number": "PO-26025",
+    "currency": "NZD",
+    "lines": [
+      {
+        "sku": "FRT-PALLET",
+        "description": "Freight per pallet",
+        "qty": 10,
+        "unit_price": 95.0
+      },
+      {
+        "sku": "IT-SUP-HR",
+        "description": "IT support, hourly",
+        "qty": 40,
+        "unit_price": 135.0
+      },
+      {
+        "sku": "FD-KIWI",
+        "description": "Kiwifruit, tray",
+        "qty": 32,
+        "unit_price": 18.2
+      }
+    ],
+    "subtotal": 6932.4,
+    "tax": 1039.86,
+    "total": 7972.26
+  },
+  {
+    "file": "INV_27_SUP-011.pdf",
+    "supplier_name": "Outback Industrial Supplies",
+    "supplier_tax_id": "62 221 343 487",
+    "invoice_number": "011-8027",
+    "invoice_date": "2026-11-28",
+    "po_number": "PO-26011",
+    "currency": "AUD",
+    "lines": [
+      {
+        "sku": "CAF-BEANS",
+        "description": "Coffee beans 1kg",
+        "qty": 40,
+        "unit_price": 31.5
+      }
+    ],
+    "subtotal": 1260.0,
+    "tax": 126.0,
+    "total": 1386.0
+  },
+  {
+    "file": "INV_28_SUP-015.pdf",
+    "supplier_name": "Perth Data Solutions Pty Ltd",
+    "supplier_tax_id": "66 265 395 555",
+    "invoice_number": "015-8028",
+    "invoice_date": "2026-11-29",
+    "po_number": "PO-26030",
+    "currency": "AUD",
+    "lines": [
+      {
+        "sku": "IND-GLOVE",
+        "description": "Safety gloves, box 100",
+        "qty": 25,
+        "unit_price": 24.9
+      },
+      {
+        "sku": "WW-HIVIS",
+        "description": "Hi-vis vest",
+        "qty": 40,
+        "unit_price": 14.75
+      }
+    ],
+    "subtotal": 1212.5,
+    "tax": 121.25,
+    "total": 1333.75
+  },
+  {
+    "file": "INV_29_SUP-007.pdf",
+    "supplier_name": "Southern Alps IT Services",
+    "supplier_tax_id": "107-221-349",
+    "invoice_number": "007-7002",
+    "invoice_date": "2026-11-30",
+    "po_number": "PO-26022",
+    "currency": "NZD",
+    "lines": [
+      {
+        "sku": "IT-SUP-HR",
+        "description": "IT support, hourly",
+        "qty": 40,
+        "unit_price": 135.0
+      }
+    ],
+    "subtotal": 5400.0,
+    "tax": 810.0,
+    "total": 6210.0
+  },
+  {
+    "file": "INV_30_SUP-010.pdf",
+    "supplier_name": "Harbour City Facilities",
+    "supplier_tax_id": "110-230-370",
+    "invoice_number": "010-8030",
+    "invoice_date": "2026-12-01",
+    "po_number": "PO-26010",
+    "currency": "NZD",
+    "lines": [
+      {
+        "sku": "PRT-FLYER",
+        "description": "Flyers A5, 1000 units",
+        "qty": 50,
+        "unit_price": 210.0
+      },
+      {
+        "sku": "IT-SUP-HR",
+        "description": "IT support, hourly",
+        "qty": 40,
+        "unit_price": 135.0
+      },
+      {
+        "sku": "FD-KIWI",
+        "description": "Kiwifruit, tray",
+        "qty": 40,
+        "unit_price": 18.2
+      }
+    ],
+    "subtotal": 16628.0,
+    "tax": 2494.2,
+    "total": 19122.2
+  }
+]

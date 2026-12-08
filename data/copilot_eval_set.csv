@@ -1,0 +1,31 @@
+Question,Expected response
+"Validate invoice 003-8001 from Northern Lights Office Supply for PO PO-26003, total CAD 997.50.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 011-8002 from Outback Industrial Supplies for PO PO-26026, total AUD 554.40.",The invoice has an exception: the unit price is more than 2% above the purchase order price. It must not be posted and needs human review.
+"Validate invoice 001-7001 from Maple Leaf Packaging Ltd for PO PO-26016, total CAD 12600.00.",The invoice has an exception: this invoice number was already posted for this supplier. It must not be posted and needs human review.
+"Validate invoice 006-8004 from Kiwi Fresh Foods Ltd for PO PO-26021, total NZD 4830.00.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 006-8005 from Kiwi Fresh Foods Ltd for PO PO-26036, total NZD 19906.50.",The invoice has an exception: the invoiced quantity is higher than the quantity received. It must not be posted and needs human review.
+"Validate invoice 002-8006 from Pacific Coast Produce Inc for PO PO-26002, total CAD 1260.00.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 001-8007 from Maple Leaf Packaging Ltd for PO PO-26031, total CAD 1852.20.",The invoice has an exception: the unit price is more than 2% above the purchase order price. It must not be posted and needs human review.
+"Validate invoice 007-8008 from Southern Alps IT Services for PO PO-26037, total NZD 16362.20.","The invoice matches the purchase order. It needs human approval because the total is above 5,000."
+"Validate invoice 008-8009 from Aotearoa Print House for PO PO-26023, total NZD 437.00.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 005-8010 from Fraser Valley Cleaning Co for PO PO-26020, total CAD 5405.93.",The invoice has an exception: the invoiced quantity is higher than the quantity received. It must not be posted and needs human review.
+"Validate invoice 012-8011 from Coral Reef Cafe Wholesale for PO PO-26012, total AUD 1870.00.",The invoice has an exception: the invoiced quantity is higher than the quantity received. It must not be posted and needs human review.
+"Validate invoice 006-8012 from Kiwi Fresh Foods Ltd for PO PO-26006, total NZD 2516.20.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 002-8013 from Pacific Coast Produce Inc for PO PO-26017, total CAD 997.50.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 015-8014 from Perth Data Solutions Pty Ltd for PO PO-26015, total AUD 340.78.",The invoice has an exception: the unit price is more than 2% above the purchase order price. It must not be posted and needs human review.
+"Validate invoice 002-8015 from Pacific Coast Produce Inc for PO PO-26032, total CAD 4042.50.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 005-8016 from Fraser Valley Cleaning Co for PO PO-26035, total CAD 4399.50.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 007-8017 from Southern Alps IT Services for PO PO-26007, total NZD 6246.80.","The invoice matches the purchase order. It needs human approval because the total is above 5,000."
+"Validate invoice 001-8018 from Maple Leaf Packaging Ltd for PO PO-26001, total CAD 77.70.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 004-8019 from Rocky Mountain Logistics for PO PO-26004, total CAD 997.50.",The invoice has an exception: the supplier is inactive. It must not be posted and needs human review.
+"Validate invoice 005-8020 from Fraser Valley Cleaning Co for PO PO-26005, total CAD 5040.00.","The invoice matches the purchase order. It needs human approval because the total is above 5,000."
+"Validate invoice 013-8021 from Sydney Harbour Electrical for PO PO-26028, total AUD 3833.50.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 013-8022 from Sydney Harbour Electrical for PO (none), total AUD 1188.00.",The invoice has an exception: the invoice does not reference a purchase order. It must not be posted and needs human review.
+"Validate invoice 009-8023 from Tasman Freight Ltd for PO PO-26009, total NZD 15893.00.",The invoice has an exception: the supplier is inactive. It must not be posted and needs human review.
+"Validate invoice 012-8024 from Coral Reef Cafe Wholesale for PO PO-26027, total AUD 2896.85.",The invoice has an exception: the unit price is more than 2% above the purchase order price. It must not be posted and needs human review.
+"Validate invoice 014-8025 from Brisbane Workwear Pty Ltd for PO PO-26014, total AUD 2057.00.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 010-8026 from Harbour City Facilities for PO PO-26025, total NZD 7972.26.","The invoice matches the purchase order. It needs human approval because the total is above 5,000."
+"Validate invoice 011-8027 from Outback Industrial Supplies for PO PO-26011, total AUD 1386.00.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 015-8028 from Perth Data Solutions Pty Ltd for PO PO-26030, total AUD 1333.75.",The invoice matches the purchase order. It can be posted without approval.
+"Validate invoice 007-7002 from Southern Alps IT Services for PO PO-26022, total NZD 6210.00.",The invoice has an exception: this invoice number was already posted for this supplier. It must not be posted and needs human review.
+"Validate invoice 010-8030 from Harbour City Facilities for PO PO-26010, total NZD 19122.20.","The invoice matches the purchase order. It needs human approval because the total is above 5,000."
