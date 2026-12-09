@@ -27,6 +27,10 @@ Re-run with instructions v2: the approval line now reads *"This invoice needs hu
 
 ![Price variance](screenshots/02-price-variance.png)
 
+Re-run with "Process this invoice and draft the supplier email.": the agent ran three steps (extracting invoice data, validating invoice, drafting supplier email), kept the approval line correct and drafted the email without sending it.
+
+![Supplier email draft](screenshots/03-supplier-email.png)
+
 Email drafted by the Communication skill on the first run (shortened):
 
 > **To:** accounts@outback.example.com · **Subject:** Invoice 011-8002 – price differs from PO-26026

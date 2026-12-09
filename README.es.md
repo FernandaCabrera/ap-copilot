@@ -25,9 +25,9 @@ El agente se llama **Loco** (en los primeros borradores y pruebas se llamaba Ali
 
 Respuestas completas y el correo: [docs/test-results.md](docs/test-results.md) (en inglés). Capturas:
 
-| Correcta | Precio inflado | Duplicada |
-|---|---|---|
-| ![Correcta](docs/screenshots/01-matched.png) | ![Precio inflado](docs/screenshots/02-price-variance.png) | ![Duplicada](docs/screenshots/04-duplicate.png) |
+| Correcta | Precio inflado | Correo al proveedor | Duplicada |
+|---|---|---|---|
+| ![Correcta](docs/screenshots/01-matched.png) | ![Precio inflado](docs/screenshots/02-price-variance.png) | ![Correo al proveedor](docs/screenshots/03-supplier-email.png) | ![Duplicada](docs/screenshots/04-duplicate.png) |
 
 ![Página Build del agente: instrucciones, skills, herramienta AP ERP y política](docs/screenshots/06-skills.png)
 

@@ -25,9 +25,9 @@ The agent is called **Loco** (earlier drafts and the first tests called it Alice
 
 Full answers and the supplier email: [docs/test-results.md](docs/test-results.md).
 
-| Matched | Price variance | Duplicate |
-|---|---|---|
-| ![Matched](docs/screenshots/01-matched.png) | ![Price variance](docs/screenshots/02-price-variance.png) | ![Duplicate](docs/screenshots/04-duplicate.png) |
+| Matched | Price variance | Supplier email draft | Duplicate |
+|---|---|---|---|
+| ![Matched](docs/screenshots/01-matched.png) | ![Price variance](docs/screenshots/02-price-variance.png) | ![Supplier email draft](docs/screenshots/03-supplier-email.png) | ![Duplicate](docs/screenshots/04-duplicate.png) |
 
 ![Agent build page: instructions, Communication and Extractor skills, AP ERP tool and AP Policy knowledge](docs/screenshots/06-skills.png)
 
