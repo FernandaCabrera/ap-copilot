@@ -35,7 +35,7 @@ Full answers and the supplier email: [docs/test-results.md](docs/test-results.md
 
 ![MCP server running on Azure Container Apps (Canada Central)](docs/screenshots/08-azure-container-app.png)
 
-_Demo video (2 min): link coming soon._
+**Demo video:** [watch on Google Drive](https://drive.google.com/drive/folders/1kgHzbO9BCkWNUOrSSj_62XZ_KaAxi1R0?usp=drive_link) (INV_01 matched, then INV_02 price variance with the supplier email draft).
 
 ## Architecture
 

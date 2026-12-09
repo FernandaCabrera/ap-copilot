@@ -23,6 +23,8 @@ El agente se llama **Loco** (en los primeros borradores y pruebas se llamaba Ali
 | `INV_02_SUP-011.pdf` | Precio 12% sobre la OC | **EXCEPTION · PRICE_VARIANCE**: AUD 504,00 contra 450,00 en la OC, AUD 59,40 de más con GST, necesita aprobación y redacta el correo pidiendo nota de crédito |
 | `INV_03_SUP-001.pdf` | Factura ya pagada | **EXCEPTION · DUPLICATE_INVOICE**: evita pagar dos veces CAD 12.600 |
 
+**Video de la demo:** [ver en Google Drive](https://drive.google.com/drive/folders/1kgHzbO9BCkWNUOrSSj_62XZ_KaAxi1R0?usp=drive_link) (INV_01 correcta y luego INV_02 con precio inflado y el correo al proveedor).
+
 Respuestas completas y el correo: [docs/test-results.md](docs/test-results.md) (en inglés). Capturas:
 
 | Correcta | Precio inflado | Correo al proveedor | Duplicada |

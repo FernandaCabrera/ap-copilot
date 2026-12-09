@@ -13,4 +13,4 @@ Taken in the Copilot Studio test chat (Preview) on 9 December 2026, with the age
 | `07-overview.png` | Not needed: `06-skills.png` already shows the build page | — |
 | `08-azure-container-app.png` | Azure portal: `ap-copilot-mcp` Running in Canada Central, resource group `rg-ap-copilot`, environment `env-ap-copilot`. Account bar, directory, application URL and subscription ID are cropped or covered | ✅ |
 
-Optional: a 2-minute demo video (case 2 from upload to email draft), uploaded to YouTube as unlisted or to Loom. Put the link in the README under **Demo**.
+Demo video: [Google Drive](https://drive.google.com/drive/folders/1kgHzbO9BCkWNUOrSSj_62XZ_KaAxi1R0?usp=drive_link).
