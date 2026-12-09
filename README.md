@@ -9,45 +9,71 @@ Supplier invoices arrive by email. Someone types them in, checks them against th
 1. **Extracts** the invoice data from the PDF.
 2. **Validates** it against the ERP through a custom **MCP server**: supplier status, duplicates, three-way match (price ±2% of PO, quantity ≤ received), GST and totals.
 3. **Explains** each exception in plain language and **drafts the email** to the supplier.
-4. **Asks a person for approval** in Teams when there is an exception or the total is above 5,000.
+4. **Flags for human approval** any invoice with an exception or a total above 5,000. It never posts, approves or sends anything on its own.
 
-> Status: in progress (built step by step while preparing for the Microsoft **AB-620 AI Agent Builder** certification). All data is fictional.
+> Status: working end to end in Copilot Studio (extract → validate through MCP → explain → supplier email draft). Built while preparing for the Microsoft **AB-620 AI Agent Builder** certification. All data is fictional.
+
+## Demo
+
+The agent is called **Alice**. In the Copilot Studio test chat, attach an invoice PDF and write "Process this invoice."
+
+| Invoice | Scenario | Alice's answer |
+|---|---|---|
+| `INV_01_SUP-003.pdf` | Clean invoice | **MATCHED**, can be posted, no approval needed |
+| `INV_02_SUP-011.pdf` | Price 12% above the PO | **EXCEPTION · PRICE_VARIANCE**: AUD 504.00 vs 450.00 on the PO, AUD 59.40 over incl. GST, needs approval, drafts the supplier email asking for a credit note |
+| `INV_03_SUP-001.pdf` | Invoice already posted | **EXCEPTION · DUPLICATE_INVOICE**: blocks a double payment of CAD 12,600 |
+
+Full answers and the supplier email: [docs/test-results.md](docs/test-results.md).
+
+| Matched | Price variance | Supplier email draft | Duplicate |
+|---|---|---|---|
+| ![Matched](docs/screenshots/01-matched.png) | ![Price variance](docs/screenshots/02-price-variance.png) | ![Supplier email](docs/screenshots/03-supplier-email.png) | ![Duplicate](docs/screenshots/04-duplicate.png) |
+
+_Demo video (2 min): link coming soon._
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    U["AP clerk"] -->|"invoice PDF"| A["Alice<br/>orchestrator agent"]
+    A --- K[("AP Policy PDF<br/>knowledge")]
+    A --> E["Extractor skill<br/>PDF → JSON"]
+    A --> C["Communication skill<br/>email draft, never sent"]
+    A -->|"MCP tools"| M["AP Copilot MCP server<br/>Python · Azure Container Apps"]
+    M --- D[("Fictional ERP<br/>suppliers · POs · posted invoices")]
+    A -->|"result + draft"| U
 ```
- Outlook (new invoice email)            Teams / test chat
-            │                                   │
-            ▼                                   ▼
- ┌──────────── AP Copilot (orchestrator, generative orchestration) ─────────────┐
- │  Knowledge: AP Policy PDF (grounded answers with citations)                  │
- │  ├─ Extractor ───── invoice PDF → structured JSON                            │
- │  ├─ Validator ───── MCP tools ──► AP Copilot MCP server                      │
- │  │                                (Python · Azure Container Apps)            │
- │  │                                search_supplier · get_purchase_order ·     │
- │  │                                find_previous_invoices · validate_invoice  │
- │  ├─ Communication ─ draft email to supplier (never sent automatically)       │
- │  └─ Agent flow ──── approval in Teams ─► Dataverse "Invoice" table (audit)   │
- └──────────────────────────────────────────────────────────────────────────────┘
-```
+
+MCP tools: `search_supplier` · `get_purchase_order` · `find_previous_invoices` · `validate_invoice`. More detail, the flow of one invoice and the reasons behind each choice: [docs/architecture.md](docs/architecture.md).
 
 **Design decisions**
 - **The model reads, code decides.** The language model extracts and explains. Money rules run in deterministic, unit-tested code in the MCP server, so the same invoice always gets the same answer.
-- **Human in the loop.** The agent never posts or approves on its own when there is an exception or a high amount.
-- **Specialists.** Extraction, validation and communication are separate specialists, each with one job and its own instructions, so each one is easier to test and improve. While the agent runs on a Copilot Studio trial they are built as skills inside the orchestrator, because connected agents must be published first.
+- **Human in the loop.** The agent never posts, approves or sends emails on its own.
+- **Safe failure.** If the ERP tools fail, the agent says the invoice is not cleared to post instead of guessing.
+- **Specialists.** Extraction and communication are separate skills, each with one job and its own instructions; validation is a separate MCP server. Each part is easier to test and improve.
 - **ALM from day one.** Everything lives in a Power Platform solution with environment variables, and moves from Dev to Test through a pipeline.
 
 ## Progress
 
 - [x] Dev environment with Dataverse and the `AP Copilot` solution (publisher prefix `fcr`)
-- [x] Orchestrator agent with instructions, grounded on the AP Policy PDF
-- [x] Extractor: reads an invoice PDF and returns structured JSON
+- [x] Orchestrator agent (Alice) with instructions, grounded on the AP Policy PDF
+- [x] Extractor skill: reads an invoice PDF and returns structured JSON
 - [x] MCP server: 4 tools, API key auth, 34 tests, container image built by CI
-- [ ] Deploy the MCP server to Azure Container Apps and connect it as the Validator's tools
-- [ ] Communication: supplier email drafts
+- [x] MCP server deployed to Azure Container Apps and connected to Alice as the AP ERP tool
+- [x] Communication skill: supplier email drafts
+- [x] End-to-end tests: matched, price variance + email, duplicate ([results](docs/test-results.md))
 - [ ] Approval flow in Teams and Dataverse audit table
-- [ ] Evaluation with the 30 test invoices
+- [ ] Evaluation with the 30 test invoices in Copilot Studio
 - [ ] Export the solution and move it from Dev to Test with a pipeline
+
+## Limitations
+
+- **Trial, not published.** The agent runs on a Copilot Studio trial, which cannot publish. It is tested in the Copilot Studio test chat (Preview), not in Teams or a website.
+- **Skills instead of connected agents.** Connected agents must be published first, so the Extractor and Communication specialists are skills inside Alice.
+- **No approval flow yet.** Alice flags invoices that need approval but does not start a Teams approval or write to Dataverse. An early test showed she could claim the flow had started, so her instructions now forbid it.
+- **Cold start.** The MCP server scales to zero to stay free; the first call after a quiet period takes about 30 seconds.
+- **Fictional data.** Suppliers, purchase orders and invoices are generated by `scripts/generate_data.py`. The ERP is a small in-memory dataset, not a real ERP.
+- **Manual evaluation so far.** Three end-to-end cases were checked by hand; the 30-case Copilot Studio evaluation is the next step. The validation rules themselves are covered by 34 automated tests.
 
 ## Repository
 
@@ -57,8 +83,8 @@ Supplier invoices arrive by email. Someone types them in, checks them against th
 | `scripts/generate_data.py` | Regenerates the whole dataset (seeded, reproducible) |
 | `mcp-server/` | MCP server (Python, MCP SDK v2, Streamable HTTP) with 4 tools, API key auth and tests |
 | `Dockerfile` · `.github/workflows/ci.yml` | Container image for the MCP server. CI runs the tests and publishes the image to GitHub Container Registry |
-| `copilot-studio/` | Agent instructions and prompts to paste into Copilot Studio; exported solution goes here |
-| `docs/` | [Azure deployment guide](docs/deploy-azure.md), screenshots, evaluation results |
+| `copilot-studio/` | [Alice's instructions, the skills and the AP ERP tool settings](copilot-studio/agent-instructions.md); exported solution goes here |
+| `docs/` | [Architecture](docs/architecture.md), [test results](docs/test-results.md), [Azure deployment guide](docs/deploy-azure.md), [screenshots](docs/screenshots/) |
 
 ## Test dataset
 
@@ -99,11 +125,7 @@ CI publishes the image to `ghcr.io/fernandacabrera/ap-copilot-mcp:latest`. The s
 
 ## Connect it to Copilot Studio
 
-In the agent, go to **Tools → Add a tool → New tool → Model Context Protocol**. Enter the server name, a description and the URL `https://<your-app>/mcp`. Choose **API key** authentication with header `x-api-key`. Create the connection, then add the tools to the Validator agent. Create the tool inside the solution so it moves with the pipeline.
-
-## Results
-
-_Evaluation results, screenshots and a 2-minute demo video will be added here._
+In the agent, go to **Tools → Add a tool → New tool → Model Context Protocol**. Enter the server name, a description and the URL `https://<your-app>/mcp`. Choose **API key** authentication with header `x-api-key`. Create the connection and save the agent. Create the tool inside the solution so it moves with the pipeline. If the tool catalogue says "Couldn't load connectors", sign in to Power Automate once with the same user (make.powerautomate.com → Get started).
 
 ## About
 

@@ -9,37 +9,59 @@ Las facturas de proveedores llegan por correo. Alguien las digita, las compara c
 1. **Extrae** los datos de la factura en PDF.
 2. **Valida** contra el ERP mediante un **servidor MCP** propio. Revisa el estado del proveedor, los duplicados, el three-way match (precio ±2% de la OC y cantidad no mayor a la recibida), el GST y los totales.
 3. **Explica** cada excepción en lenguaje simple y **redacta el correo** al proveedor.
-4. **Pide aprobación humana** en Teams cuando hay excepción o el total supera 5.000.
+4. **Marca para aprobación humana** toda factura con excepción o con total sobre 5.000. Nunca registra, aprueba ni envía nada por su cuenta.
 
-> Estado: en construcción, paso a paso, mientras preparo la certificación Microsoft **AB-620 AI Agent Builder**. Todos los datos son ficticios.
+> Estado: funciona de punta a punta en Copilot Studio (extrae → valida por MCP → explica → borrador de correo al proveedor). Construido mientras preparo la certificación Microsoft **AB-620 AI Agent Builder**. Todos los datos son ficticios.
+
+## Demo
+
+La agente se llama **Alice**. En el chat de prueba de Copilot Studio se adjunta una factura PDF y se escribe "Process this invoice."
+
+| Factura | Caso | Respuesta de Alice |
+|---|---|---|
+| `INV_01_SUP-003.pdf` | Factura correcta | **MATCHED**, se puede registrar, no necesita aprobación |
+| `INV_02_SUP-011.pdf` | Precio 12% sobre la OC | **EXCEPTION · PRICE_VARIANCE**: AUD 504,00 contra 450,00 en la OC, AUD 59,40 de más con GST, necesita aprobación y redacta el correo pidiendo nota de crédito |
+| `INV_03_SUP-001.pdf` | Factura ya pagada | **EXCEPTION · DUPLICATE_INVOICE**: evita pagar dos veces CAD 12.600 |
+
+Respuestas completas y el correo: [docs/test-results.md](docs/test-results.md) (en inglés). Capturas en [docs/screenshots/](docs/screenshots/).
 
 ## Arquitectura
 
-Mira el diagrama en el [README en inglés](README.md#architecture).
+Diagrama completo en [docs/architecture.md](docs/architecture.md).
 
-- **AP Copilot (orquestador):** usa orquestación generativa y tiene como conocimiento la política de cuentas por pagar.
-- **Extractor:** lee la factura en PDF y devuelve JSON estructurado.
-- **Validador:** usa las herramientas del servidor MCP: `search_supplier`, `get_purchase_order`, `find_previous_invoices` y `validate_invoice`.
-- **Comunicación:** redacta borradores de correo y nunca los envía solo.
-- **Flujo de agente:** pide la aprobación en Teams y registra el estado y la bitácora en Dataverse.
+- **Alice (orquestadora):** usa orquestación generativa y tiene como conocimiento la política de cuentas por pagar (PDF).
+- **Skill Extractor:** lee la factura en PDF y devuelve JSON estructurado.
+- **Herramienta AP ERP (MCP):** conecta con el servidor MCP en Azure: `search_supplier`, `get_purchase_order`, `find_previous_invoices` y `validate_invoice`.
+- **Skill Communication:** redacta borradores de correo al proveedor y nunca los envía.
 
 **Decisiones de diseño**
 - **El modelo lee y el código decide.** La IA extrae y explica. Las reglas de dinero son código determinístico con pruebas, así que la misma factura siempre recibe la misma respuesta.
-- **Persona en el circuito.** El agente nunca registra ni aprueba solo cuando hay una excepción o un monto alto.
-- **Especialistas.** Extracción, validación y comunicación son especialistas separados, cada uno con una sola tarea, así es más fácil probarlos y mejorarlos. Mientras el agente usa la prueba de Copilot Studio se construyen como skills dentro del orquestador, porque los agentes conectados deben estar publicados.
+- **Persona en el circuito.** El agente nunca registra, aprueba ni envía correos por su cuenta.
+- **Falla segura.** Si las herramientas del ERP fallan, dice que la factura no está lista para registrar en vez de adivinar.
+- **Especialistas.** Extracción y comunicación son skills separadas, cada una con una sola tarea, y la validación es un servidor MCP aparte. Así cada parte es más fácil de probar y mejorar.
 - **ALM desde el inicio.** Todo vive en una solución con variables de entorno y pasa de Dev a Test con un pipeline.
 
 ## Avance
 
 - [x] Entorno Dev con Dataverse y la solución `AP Copilot` (prefijo de publisher `fcr`)
-- [x] Agente orquestador con instrucciones y anclado a la política de cuentas por pagar
-- [x] Extractor: lee una factura PDF y devuelve JSON estructurado
+- [x] Agente orquestadora (Alice) con instrucciones y anclada a la política de cuentas por pagar
+- [x] Skill Extractor: lee una factura PDF y devuelve JSON estructurado
 - [x] Servidor MCP: 4 herramientas, API key, 34 pruebas e imagen de contenedor generada por CI
-- [ ] Desplegar el servidor MCP en Azure Container Apps y conectarlo como herramientas del Validador
-- [ ] Comunicación: borradores de correo al proveedor
+- [x] Servidor MCP desplegado en Azure Container Apps y conectado a Alice como herramienta AP ERP
+- [x] Skill Communication: borradores de correo al proveedor
+- [x] Pruebas de punta a punta: correcta, precio inflado + correo, duplicada ([resultados](docs/test-results.md))
 - [ ] Flujo de aprobación en Teams y tabla de auditoría en Dataverse
-- [ ] Evaluación con las 30 facturas de prueba
+- [ ] Evaluación con las 30 facturas de prueba en Copilot Studio
 - [ ] Exportar la solución y moverla de Dev a Test con un pipeline
+
+## Limitaciones
+
+- **Prueba sin publicar.** El agente corre en una prueba de Copilot Studio, que no permite publicar. Se prueba en el chat de prueba (Preview), no en Teams ni en un sitio web.
+- **Skills en vez de agentes conectados.** Los agentes conectados deben estar publicados, así que el Extractor y Communication son skills dentro de Alice.
+- **Aún sin flujo de aprobación.** Alice marca las facturas que necesitan aprobación, pero no inicia una aprobación en Teams ni escribe en Dataverse. En una prueba dijo que el flujo había empezado, así que sus instrucciones ahora lo prohíben.
+- **Arranque en frío.** El servidor escala a cero para ser gratis; la primera llamada después de un rato sin uso tarda unos 30 segundos.
+- **Datos ficticios.** Proveedores, órdenes de compra y facturas salen de `scripts/generate_data.py`. El ERP es un set de datos pequeño en memoria, no un ERP real.
+- **Evaluación manual por ahora.** Se revisaron 3 casos a mano; la evaluación de 30 casos en Copilot Studio es el siguiente paso. Las reglas de validación tienen 34 pruebas automáticas.
 
 ## Contenido del repositorio
 
@@ -49,8 +71,8 @@ Mira el diagrama en el [README en inglés](README.md#architecture).
 | `scripts/generate_data.py` | Regenera todos los datos de forma reproducible |
 | `mcp-server/` | Servidor MCP en Python (MCP SDK v2, Streamable HTTP) con 4 herramientas, API key y pruebas |
 | `Dockerfile` · `.github/workflows/ci.yml` | Imagen de contenedor del servidor MCP. CI corre las pruebas y publica la imagen en GitHub Container Registry |
-| `copilot-studio/` | Instrucciones y prompts para pegar en Copilot Studio; aquí irá la solución exportada |
-| `docs/` | [Guía de despliegue en Azure](docs/deploy-azure.md), capturas y resultados de evaluación |
+| `copilot-studio/` | [Instrucciones de Alice, las skills y la configuración de AP ERP](copilot-studio/agent-instructions.md); aquí irá la solución exportada |
+| `docs/` | [Arquitectura](docs/architecture.md), [resultados de pruebas](docs/test-results.md), [guía de Azure](docs/deploy-azure.md), [capturas](docs/screenshots/) |
 
 ## Datos de prueba
 
@@ -74,7 +96,7 @@ CI publica la imagen en `ghcr.io/fernandacabrera/ap-copilot-mcp:latest`. El serv
 
 ## Conectarlo a Copilot Studio
 
-En el agente, entra a **Herramientas → Agregar herramienta → Nueva herramienta → Model Context Protocol**. Ingresa el nombre, la descripción y la URL `https://<tu-app>/mcp`. Elige autenticación por **API key** con el header `x-api-key`. Créala dentro de la solución.
+En el agente, entra a **Herramientas → Agregar herramienta → Nueva herramienta → Model Context Protocol**. Ingresa el nombre, la descripción y la URL `https://<tu-app>/mcp`. Elige autenticación por **API key** con el header `x-api-key`. Créala dentro de la solución y guarda el agente. Si el catálogo dice "Couldn't load connectors", entra una vez a Power Automate con la misma usuaria (make.powerautomate.com → Get started).
 
 ## Autora
 
