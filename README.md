@@ -33,6 +33,8 @@ Full answers and the supplier email: [docs/test-results.md](docs/test-results.md
 
 ![AP ERP MCP tool with its 4 tools](docs/screenshots/05-tools-ap-erp.png)
 
+![MCP server running on Azure Container Apps (Canada Central)](docs/screenshots/08-azure-container-app.png)
+
 _Demo video (2 min): link coming soon._
 
 ## Architecture

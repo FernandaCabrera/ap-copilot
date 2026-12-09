@@ -31,6 +31,8 @@ Respuestas completas y el correo: [docs/test-results.md](docs/test-results.md) (
 
 ![Página Build del agente: instrucciones, skills, herramienta AP ERP y política](docs/screenshots/06-skills.png)
 
+![Servidor MCP corriendo en Azure Container Apps (Canada Central)](docs/screenshots/08-azure-container-app.png)
+
 ## Arquitectura
 
 Diagrama completo en [docs/architecture.md](docs/architecture.md).
