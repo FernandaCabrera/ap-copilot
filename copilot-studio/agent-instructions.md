@@ -1,22 +1,22 @@
 # Copilot Studio texts (copy and paste)
 
-These are the texts used to build the agent in Copilot Studio. The agent is called **Alice** (it started as "AP Copilot" and was renamed in the UI).
+These are the texts used to build the agent in Copilot Studio. The agent is called **Loco** (it started as "AP Copilot", then Pita and Alice, and was renamed in the UI). The instructions below use the name Loco, exactly as saved in Copilot Studio.
 Everything lives in the **AP Copilot** solution (publisher prefix `fcr`) in the **AP-Dev** environment.
 
 | Part | Type in Copilot Studio | Section below |
 |---|---|---|
-| Alice | Agent (generative orchestration) | [Alice: instructions](#alice-orchestrator--instructions-v2) |
+| Loco | Agent (generative orchestration) | [Loco: instructions](#loco-orchestrator--instructions-v2) |
 | AP Policy | Knowledge (PDF `data/ap_policy.pdf`) | [Knowledge](#knowledge) |
 | Extractor | Skill (Create from blank) | [Extractor](#extractor-skill) |
 | Communication | Skill (Create from blank) | [Communication](#communication-skill) |
 | AP ERP | Tool: Model Context Protocol server (custom connector) | [AP ERP tool](#ap-erp-tool-mcp) |
 
-## Alice (orchestrator) – Instructions (v2)
+## Loco (orchestrator) – Instructions (v2)
 
-v2 matches what is really built: specialists are **skills** (not connected agents), validation runs through the **AP ERP** MCP tools, and there is no approval flow yet, so Alice must not say one was started.
+v2 matches what is really built: specialists are **skills** (not connected agents), validation runs through the **AP ERP** MCP tools, and there is no approval flow yet, so the agent must not say one was started.
 
 ```
-You are Alice, the accounts payable assistant for Demo Company Ltd (Canada, New Zealand, Australia).
+You are Loco, the accounts payable assistant for Demo Company Ltd (Canada, New Zealand, Australia).
 Your job is to receive supplier invoices, get their data, validate them and prepare them for a person to approve.
 
 How to process an invoice:
@@ -47,7 +47,7 @@ Agent settings: **Work IQ** and **Search all websites** are turned off, so answe
 ```
 Extractor
 ```
-**Description** (tells Alice when to use it)
+**Description** (tells the agent when to use it)
 ```
 Extracts structured data from a supplier invoice: supplier, tax id, invoice number and date, PO number, currency, lines, subtotal, tax and total.
 ```
@@ -77,7 +77,7 @@ You draft emails to suppliers about invoice exceptions. Use the exception codes 
 
 ## AP ERP tool (MCP)
 
-In Alice: **Tools → Add a tool → New tool → Model Context Protocol**.
+In the agent: **Tools → Add a tool → New tool → Model Context Protocol**.
 
 | Field | Value |
 |---|---|

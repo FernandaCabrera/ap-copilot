@@ -5,7 +5,7 @@ flowchart LR
     U["AP clerk<br/>(Copilot Studio test chat)"] -->|"attaches invoice PDF"| A
 
     subgraph CS["Microsoft Copilot Studio · AP-Dev environment · solution 'AP Copilot'"]
-        A["Alice<br/>orchestrator agent<br/>(generative orchestration)"]
+        A["Loco<br/>orchestrator agent<br/>(generative orchestration)"]
         K[("Knowledge<br/>AP Policy PDF")]
         E["Extractor skill<br/>PDF → JSON"]
         C["Communication skill<br/>supplier email draft"]
@@ -32,14 +32,14 @@ flowchart LR
 ## Flow of one invoice
 
 1. The clerk attaches a PDF and writes "Process this invoice."
-2. Alice calls the **Extractor** skill. It returns the invoice as JSON and copies values without correcting them.
-3. Alice calls **validate_invoice** on the **AP ERP** MCP server. The server checks, in code:
+2. Loco calls the **Extractor** skill. It returns the invoice as JSON and copies values without correcting them.
+3. Loco calls **validate_invoice** on the **AP ERP** MCP server. The server checks, in code:
    - supplier exists, is active, and its tax id and currency match
    - the invoice number was not posted before (duplicate check)
    - three-way match: unit price within ±2% of the PO, quantity not above goods received
    - GST rate for the country and arithmetic of the totals
    - approval rule: any exception, or total above 5,000
-4. Alice explains the result in plain language. On an exception it offers the **Communication** skill, which drafts the supplier email. Nothing is sent and nothing is approved automatically.
+4. Loco explains the result in plain language. On an exception it offers the **Communication** skill, which drafts the supplier email. Nothing is sent and nothing is approved automatically.
 
 ## Why it is built this way
 

@@ -15,21 +15,27 @@ Las facturas de proveedores llegan por correo. Alguien las digita, las compara c
 
 ## Demo
 
-La agente se llama **Alice**. En el chat de prueba de Copilot Studio se adjunta una factura PDF y se escribe "Process this invoice."
+El agente se llama **Loco** (en los primeros borradores y pruebas se llamaba Alice). En el chat de prueba de Copilot Studio se adjunta una factura PDF y se escribe "Process this invoice."
 
-| Factura | Caso | Respuesta de Alice |
+| Factura | Caso | Respuesta de Loco |
 |---|---|---|
 | `INV_01_SUP-003.pdf` | Factura correcta | **MATCHED**, se puede registrar, no necesita aprobación |
 | `INV_02_SUP-011.pdf` | Precio 12% sobre la OC | **EXCEPTION · PRICE_VARIANCE**: AUD 504,00 contra 450,00 en la OC, AUD 59,40 de más con GST, necesita aprobación y redacta el correo pidiendo nota de crédito |
 | `INV_03_SUP-001.pdf` | Factura ya pagada | **EXCEPTION · DUPLICATE_INVOICE**: evita pagar dos veces CAD 12.600 |
 
-Respuestas completas y el correo: [docs/test-results.md](docs/test-results.md) (en inglés). Capturas en [docs/screenshots/](docs/screenshots/).
+Respuestas completas y el correo: [docs/test-results.md](docs/test-results.md) (en inglés). Capturas:
+
+| Correcta | Precio inflado | Duplicada |
+|---|---|---|
+| ![Correcta](docs/screenshots/01-matched.png) | ![Precio inflado](docs/screenshots/02-price-variance.png) | ![Duplicada](docs/screenshots/04-duplicate.png) |
+
+![Página Build del agente: instrucciones, skills, herramienta AP ERP y política](docs/screenshots/06-skills.png)
 
 ## Arquitectura
 
 Diagrama completo en [docs/architecture.md](docs/architecture.md).
 
-- **Alice (orquestadora):** usa orquestación generativa y tiene como conocimiento la política de cuentas por pagar (PDF).
+- **Loco (orquestador):** usa orquestación generativa y tiene como conocimiento la política de cuentas por pagar (PDF).
 - **Skill Extractor:** lee la factura en PDF y devuelve JSON estructurado.
 - **Herramienta AP ERP (MCP):** conecta con el servidor MCP en Azure: `search_supplier`, `get_purchase_order`, `find_previous_invoices` y `validate_invoice`.
 - **Skill Communication:** redacta borradores de correo al proveedor y nunca los envía.
@@ -44,10 +50,10 @@ Diagrama completo en [docs/architecture.md](docs/architecture.md).
 ## Avance
 
 - [x] Entorno Dev con Dataverse y la solución `AP Copilot` (prefijo de publisher `fcr`)
-- [x] Agente orquestadora (Alice) con instrucciones y anclada a la política de cuentas por pagar
+- [x] Agente orquestador (Loco) con instrucciones y anclado a la política de cuentas por pagar
 - [x] Skill Extractor: lee una factura PDF y devuelve JSON estructurado
 - [x] Servidor MCP: 4 herramientas, API key, 34 pruebas e imagen de contenedor generada por CI
-- [x] Servidor MCP desplegado en Azure Container Apps y conectado a Alice como herramienta AP ERP
+- [x] Servidor MCP desplegado en Azure Container Apps y conectado a Loco como herramienta AP ERP
 - [x] Skill Communication: borradores de correo al proveedor
 - [x] Pruebas de punta a punta: correcta, precio inflado + correo, duplicada ([resultados](docs/test-results.md))
 - [ ] Flujo de aprobación en Teams y tabla de auditoría en Dataverse
@@ -57,8 +63,8 @@ Diagrama completo en [docs/architecture.md](docs/architecture.md).
 ## Limitaciones
 
 - **Prueba sin publicar.** El agente corre en una prueba de Copilot Studio, que no permite publicar. Se prueba en el chat de prueba (Preview), no en Teams ni en un sitio web.
-- **Skills en vez de agentes conectados.** Los agentes conectados deben estar publicados, así que el Extractor y Communication son skills dentro de Alice.
-- **Aún sin flujo de aprobación.** Alice marca las facturas que necesitan aprobación, pero no inicia una aprobación en Teams ni escribe en Dataverse. En una prueba dijo que el flujo había empezado, así que sus instrucciones ahora lo prohíben.
+- **Skills en vez de agentes conectados.** Los agentes conectados deben estar publicados, así que el Extractor y Communication son skills dentro de Loco.
+- **Aún sin flujo de aprobación.** Loco marca las facturas que necesitan aprobación, pero no inicia una aprobación en Teams ni escribe en Dataverse. En una prueba dijo que el flujo había empezado; las instrucciones v2 lo prohíben y en la nueva prueba dice "No approval flow is connected yet, so no approval has been started."
 - **Arranque en frío.** El servidor escala a cero para ser gratis; la primera llamada después de un rato sin uso tarda unos 30 segundos.
 - **Datos ficticios.** Proveedores, órdenes de compra y facturas salen de `scripts/generate_data.py`. El ERP es un set de datos pequeño en memoria, no un ERP real.
 - **Evaluación manual por ahora.** Se revisaron 3 casos a mano; la evaluación de 30 casos en Copilot Studio es el siguiente paso. Las reglas de validación tienen 34 pruebas automáticas.
@@ -71,7 +77,7 @@ Diagrama completo en [docs/architecture.md](docs/architecture.md).
 | `scripts/generate_data.py` | Regenera todos los datos de forma reproducible |
 | `mcp-server/` | Servidor MCP en Python (MCP SDK v2, Streamable HTTP) con 4 herramientas, API key y pruebas |
 | `Dockerfile` · `.github/workflows/ci.yml` | Imagen de contenedor del servidor MCP. CI corre las pruebas y publica la imagen en GitHub Container Registry |
-| `copilot-studio/` | [Instrucciones de Alice, las skills y la configuración de AP ERP](copilot-studio/agent-instructions.md); aquí irá la solución exportada |
+| `copilot-studio/` | [Instrucciones de Loco, las skills y la configuración de AP ERP](copilot-studio/agent-instructions.md); aquí irá la solución exportada |
 | `docs/` | [Arquitectura](docs/architecture.md), [resultados de pruebas](docs/test-results.md), [guía de Azure](docs/deploy-azure.md), [capturas](docs/screenshots/) |
 
 ## Datos de prueba
