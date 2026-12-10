@@ -122,7 +122,7 @@ def main() -> None:
     random.shuffle(active_pos)
     pool = iter(active_pos)
 
-    history, cases, extracted = [], [], []
+    history, invoiced_lines, cases, extracted = [], [], [], []
     hist_n = 0
     # Already-posted invoices (history) - some are the originals of duplicates
     for p in active_pos[-8:]:
@@ -132,6 +132,9 @@ def main() -> None:
         history.append({"supplier_id": sup["supplier_id"], "invoice_number": f"{sup['supplier_id'][-3:]}-{7000 + hist_n}",
                         "po_number": p["po_number"], "invoice_date": (date.fromisoformat(p["order_date"]) + timedelta(days=10)).isoformat(),
                         "total": f"{sub * (1 + float(sup['tax_rate'])):.2f}", "status": "Posted"})
+        for l in lines_by_po[p["po_number"]]:
+            invoiced_lines.append({"supplier_id": sup["supplier_id"], "invoice_number": history[-1]["invoice_number"],
+                                   "po_number": p["po_number"], "sku": l["sku"], "qty": l["qty_received"]})
     dup_sources = iter(history[:2])
     unused_active = iter(active_pos[:-8])
     inactive_iter = iter(inactive_pos)
@@ -189,6 +192,7 @@ def main() -> None:
                       "expected_reasons": ";".join(reasons), "requires_approval": str(needs_approval).lower()})
 
     write_csv(DATA / "invoice_history.csv", history)
+    write_csv(DATA / "invoiced_lines.csv", invoiced_lines)
     write_csv(DATA / "test_cases.csv", cases)
     write_eval_set(cases)
     (DATA / "extracted_invoices.json").write_text(json.dumps(extracted, indent=2), encoding="utf-8")
@@ -200,6 +204,7 @@ def main() -> None:
 REASON_TEXT = {
     "PRICE_VARIANCE": "the unit price is more than 2% above the purchase order price",
     "QTY_EXCEEDS_RECEIVED": "the invoiced quantity is higher than the quantity received",
+    "CUMULATIVE_QTY_EXCEEDS_RECEIVED": "together with invoices already posted, the quantity is higher than received",
     "DUPLICATE_INVOICE": "this invoice number was already posted for this supplier",
     "SUPPLIER_INACTIVE": "the supplier is inactive",
     "MISSING_PO": "the invoice does not reference a purchase order",

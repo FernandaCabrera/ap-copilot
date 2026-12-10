@@ -7,7 +7,7 @@
 Las facturas de proveedores llegan por correo. Alguien las digita, las compara con la orden de compra y persigue aprobaciones. Es lento, y se cuelan errores como precios distintos o pagos duplicados. AP Copilot es un conjunto de agentes de IA construido en **Microsoft Copilot Studio** que:
 
 1. **Extrae** los datos de la factura en PDF.
-2. **Valida** contra el ERP mediante un **servidor MCP** propio. Revisa el estado del proveedor, los duplicados, el three-way match (precio ±2% de la OC y cantidad no mayor a la recibida), el GST y los totales.
+2. **Valida** contra el ERP mediante un **servidor MCP** propio. Revisa el estado del proveedor, los duplicados, el three-way match (precio ±2% de la OC y cantidad no mayor a la recibida), el GST y los totales. En entregas parciales también verifica que todas las facturas de una línea de la OC, sumadas, nunca cobren más de lo recibido.
 3. **Explica** cada excepción en lenguaje simple y **redacta el correo** al proveedor.
 4. **Marca para aprobación humana** toda factura con excepción o con total sobre 5.000. Nunca registra, aprueba ni envía nada por su cuenta.
 
@@ -56,7 +56,7 @@ Diagrama completo en [docs/architecture.md](docs/architecture.md).
 - [x] Entorno Dev con Dataverse y la solución `AP Copilot` (prefijo de publisher `fcr`)
 - [x] Agente orquestador (Loco) con instrucciones y anclado a la política de cuentas por pagar
 - [x] Skill Extractor: lee una factura PDF y devuelve JSON estructurado
-- [x] Servidor MCP: 4 herramientas, API key, 34 pruebas e imagen de contenedor generada por CI
+- [x] Servidor MCP: 4 herramientas, API key, 37 pruebas e imagen de contenedor generada por CI
 - [x] Servidor MCP desplegado en Azure Container Apps y conectado a Loco como herramienta AP ERP
 - [x] Skill Communication: borradores de correo al proveedor
 - [x] Pruebas de punta a punta: correcta, precio inflado + correo, duplicada ([resultados](docs/test-results.md))
@@ -71,7 +71,7 @@ Diagrama completo en [docs/architecture.md](docs/architecture.md).
 - **Aún sin flujo de aprobación.** Loco marca las facturas que necesitan aprobación, pero no inicia una aprobación en Teams ni escribe en Dataverse. En una prueba dijo que el flujo había empezado; las instrucciones v2 lo prohíben y en la nueva prueba dice "No approval flow is connected yet, so no approval has been started."
 - **Arranque en frío.** El servidor escala a cero para ser gratis; la primera llamada después de un rato sin uso tarda unos 30 segundos.
 - **Datos ficticios.** Proveedores, órdenes de compra y facturas salen de `scripts/generate_data.py`. El ERP es un set de datos pequeño en memoria, no un ERP real.
-- **Evaluación manual por ahora.** Se revisaron 3 casos a mano; la evaluación de 30 casos en Copilot Studio es el siguiente paso. Las reglas de validación tienen 34 pruebas automáticas.
+- **Evaluación manual por ahora.** Se revisaron 3 casos a mano; la evaluación de 30 casos en Copilot Studio es el siguiente paso. Las reglas de validación tienen 37 pruebas automáticas.
 
 ## Contenido del repositorio
 
@@ -94,7 +94,7 @@ Diagrama completo en [docs/architecture.md](docs/architecture.md).
 cd mcp-server
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-pytest          # 34 pruebas: las 30 facturas dan el resultado esperado
+pytest          # 37 pruebas: las 30 facturas dan el resultado esperado
 ap-mcp          # http://127.0.0.1:8000/mcp
 ```
 

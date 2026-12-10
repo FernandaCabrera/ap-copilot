@@ -50,7 +50,7 @@ Maple Leaf Packaging Ltd (SUP-001), invoice 001-7001, PO-26016, total 12,600.00 
 
 ## Automated tests (MCP server)
 
-`pytest` in `mcp-server/` runs 34 tests on every push (GitHub Actions). All 30 invoices in `data/test_cases.csv` return the expected result and reasons, and the MCP endpoint is tested over HTTP with and without the API key.
+`pytest` in `mcp-server/` runs 37 tests on every push (GitHub Actions). All 30 invoices in `data/test_cases.csv` return the expected result and reasons, and the MCP endpoint is tested over HTTP with and without the API key.
 
 ## Next
 

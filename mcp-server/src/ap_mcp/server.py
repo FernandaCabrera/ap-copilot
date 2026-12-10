@@ -37,7 +37,7 @@ def search_supplier(query: str) -> list[dict[str, Any]]:
     return erp.find_supplier(query)
 
 
-@mcp.tool(description="Get a purchase order with its lines: ordered qty, received qty and unit price.")
+@mcp.tool(description="Get a purchase order with its lines: ordered qty, received qty, qty already invoiced and unit price.")
 def get_purchase_order(po_number: str) -> dict[str, Any]:
     po = erp.get_purchase_order(po_number)
     return po or {"error": f"Purchase order {po_number} not found"}
@@ -50,7 +50,7 @@ def find_previous_invoices(supplier_id: str, invoice_number: str | None = None) 
 
 @mcp.tool(description=(
     "Validate an extracted invoice against AP policy: supplier status, duplicate, three-way match "
-    "(price within 2% of PO, qty <= received), GST and totals. Returns result MATCHED or EXCEPTION, "
+    "(price within 2% of PO, qty <= received, and qty already invoiced + this invoice <= received), GST and totals. Returns result MATCHED or EXCEPTION, "
     "reason codes, plain-language messages and whether human approval is required."
 ))
 def validate_invoice(

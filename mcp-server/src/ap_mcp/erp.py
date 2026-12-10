@@ -28,6 +28,8 @@ REASON_MESSAGES = {
     "SKU_NOT_ON_PO": "A line on the invoice is not on the purchase order.",
     "PRICE_VARIANCE": "A unit price is more than 2% away from the purchase order price.",
     "QTY_EXCEEDS_RECEIVED": "An invoiced quantity is higher than the quantity received.",
+    "CUMULATIVE_QTY_EXCEEDS_RECEIVED": ("Together with invoices already posted for this purchase order line, "
+                                        "the invoiced quantity is higher than the quantity received."),
     "TAX_MISMATCH": "The tax amount does not match the supplier's GST rate.",
     "TOTAL_MISMATCH": "Subtotal plus tax does not equal the invoice total.",
 }
@@ -49,6 +51,10 @@ class ERP:
         for line in _read(self.data_dir / "po_lines.csv"):
             self.po_lines.setdefault(line["po_number"], []).append(line)
         self.history = _read(self.data_dir / "invoice_history.csv")
+        # Quantities already invoiced per PO line (one row per line of every posted invoice).
+        # Optional file, so an older data folder without it still works.
+        lines_file = self.data_dir / "invoiced_lines.csv"
+        self.invoiced_lines = _read(lines_file) if lines_file.exists() else []
 
     # ---------- lookups ----------
     def find_supplier(self, query: str) -> list[dict[str, Any]]:
@@ -68,12 +74,23 @@ class ERP:
             return None
         lines = [{"line": int(l["line"]), "sku": l["sku"], "description": l["description"],
                   "qty_ordered": int(l["qty_ordered"]), "qty_received": int(l["qty_received"]),
+                  "qty_invoiced": self.qty_already_invoiced(po["po_number"], l["sku"]),
                   "unit_price": float(l["unit_price"])} for l in self.po_lines.get(po["po_number"], [])]
         return {**po, "lines": lines}
 
     def find_previous_invoices(self, supplier_id: str, invoice_number: str | None = None) -> list[dict[str, Any]]:
         return [{**h, "total": float(h["total"])} for h in self.history
                 if h["supplier_id"] == supplier_id and (invoice_number is None or h["invoice_number"] == invoice_number)]
+
+    def qty_already_invoiced(self, po_number: str, sku: str, exclude: tuple[str, str] | None = None) -> int:
+        """Quantity of one PO line already billed by posted invoices.
+
+        exclude=(supplier_id, invoice_number) leaves out that invoice, so re-checking an invoice
+        that was already posted does not count its own lines twice (the duplicate check covers it).
+        """
+        return sum(int(r["qty"]) for r in self.invoiced_lines
+                   if r["po_number"] == po_number and r["sku"] == sku
+                   and (exclude is None or (r["supplier_id"], r["invoice_number"]) != exclude))
 
     # ---------- rules ----------
     def validate_invoice(self, invoice: dict[str, Any]) -> dict[str, Any]:
@@ -122,9 +139,18 @@ class ERP:
                     _add(reasons, "PRICE_VARIANCE")
                     details.append(f"{line['sku']}: invoiced {price:.2f} vs PO {po_price:.2f} "
                                    f"({(price - po_price) / po_price:+.1%})")
-                if int(line["qty"]) > po_line["qty_received"]:
+                qty, received = int(line["qty"]), po_line["qty_received"]
+                if qty > received:
                     _add(reasons, "QTY_EXCEEDS_RECEIVED")
-                    details.append(f"{line['sku']}: invoiced {line['qty']} vs received {po_line['qty_received']}")
+                    details.append(f"{line['sku']}: invoiced {qty} vs received {received}")
+                else:
+                    # Partial deliveries: several invoices may bill one PO line, but never more than received.
+                    exclude = (supplier["supplier_id"], invoice.get("invoice_number")) if supplier else None
+                    before = self.qty_already_invoiced(po["po_number"], line["sku"], exclude)
+                    if before + qty > received:
+                        _add(reasons, "CUMULATIVE_QTY_EXCEEDS_RECEIVED")
+                        details.append(f"{line['sku']}: already invoiced {before} + this invoice {qty} "
+                                       f"= {before + qty} vs received {received}")
 
         subtotal = float(invoice.get("subtotal") or sum(float(l["qty"]) * float(l["unit_price"]) for l in lines))
         tax = float(invoice.get("tax") or 0)
